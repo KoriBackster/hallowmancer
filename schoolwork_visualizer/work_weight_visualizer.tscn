@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://dexv8m37umw1m"]
+
+[ext_resource type="Script" uid="uid://xggca8mwd3ek" path="res://schoolwork_visualizer/work_visualizer.gd" id="1_c2v1c"]
+[ext_resource type="Script" uid="uid://r1hw2vg7pdd2" path="res://schoolwork_visualizer/assignment.gd" id="2_cnpm7"]
+[ext_resource type="Script" uid="uid://cjorktepl6oha" path="res://schoolwork_visualizer/assignment_digital_painting.gd" id="3_rjxmp"]
+
+[sub_resource type="Resource" id="Resource_uoqny"]
+resource_name = "sketch 1"
+script = ExtResource("3_rjxmp")
+metadata/_custom_type_script = "uid://cjorktepl6oha"
+
+[node name="Main" type="Node" unique_id=2098798826]
+script = ExtResource("1_c2v1c")
+assignment_list = Array[ExtResource("2_cnpm7")]([SubResource("Resource_uoqny")])

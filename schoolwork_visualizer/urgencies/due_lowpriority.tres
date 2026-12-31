@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="Urgency" format=3 uid="uid://cjs0gpmlgx1mw"]
+
+[ext_resource type="Script" uid="uid://h5lwmu1js38g" path="res://schoolwork_visualizer/urgency.gd" id="1_e16kj"]
+
+[resource]
+resource_name = "low prioity"
+script = ExtResource("1_e16kj")
+metadata/_custom_type_script = "uid://h5lwmu1js38g"

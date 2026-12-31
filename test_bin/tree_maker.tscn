@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://fdk377sek3j4"]
+
+[ext_resource type="Script" uid="uid://thf11ljosiks" path="res://addons/cosmo_tree_gen/core/cosmo_tree_gen.gd" id="1_uoqny"]
+[ext_resource type="Script" uid="uid://ceh6ii6tlpph4" path="res://addons/cosmo_tree_gen/resources/branch_level.gd" id="2_skord"]
+[ext_resource type="Script" uid="uid://c0ggn4wsaa746" path="res://addons/cosmo_tree_gen/resources/trunk_params.gd" id="3_7fih7"]
+[ext_resource type="Script" uid="uid://1tt4by0vsl04" path="res://addons/cosmo_tree_gen/resources/foliage_params.gd" id="4_8d5i1"]
+
+[sub_resource type="Resource" id="Resource_geg7f"]
+script = ExtResource("2_skord")
+count = 3
+start = 0.0
+end = 0.702
+angle = 62.5
+radius = 0.45
+segments = 4
+gnarl = 0.52
+up_force = 0.16000000000000014
+broken_chance = 0.397
+metadata/_custom_type_script = "uid://ceh6ii6tlpph4"
+
+[sub_resource type="Resource" id="Resource_vytpw"]
+script = ExtResource("3_7fih7")
+quality = 2
+height = 4.8999999999999995
+radius_bottom = 0.45
+radius_top = 0.14
+lean = 0.43
+wobble = 0.17
+flare = 0.55
+flare_height = 0.76
+flare_lobes = 0.56
+sink_depth = 0.15
+roots = SubResource("Resource_geg7f")
+
+[sub_resource type="Resource" id="Resource_s1fwp"]
+script = ExtResource("2_skord")
+metadata/_custom_type_script = "uid://ceh6ii6tlpph4"
+
+[sub_resource type="Resource" id="Resource_bkjp1"]
+script = ExtResource("4_8d5i1")
+
+[sub_resource type="Gradient" id="Gradient_1ysit"]
+offsets = PackedFloat32Array(0, 0.80473375)
+colors = PackedColorArray(0.455, 0.2782, 0.143, 1, 1, 1, 1, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_qjmp5"]
+noise_type = 2
+frequency = 0.2168
+offset = Vector3(260, -400, 0)
+fractal_octaves = 4
+fractal_lacunarity = 0.12
+fractal_gain = -4.0
+cellular_distance_function = 2
+cellular_jitter = 0.31
+cellular_return_type = 0
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_gc083"]
+noise = SubResource("FastNoiseLite_qjmp5")
+color_ramp = SubResource("Gradient_1ysit")
+seamless = true
+seamless_blend_skirt = 0.4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_07orm"]
+albedo_color = Color(0.3226002, 0.12584242, 0.034811027, 1)
+albedo_texture = SubResource("NoiseTexture2D_gc083")
+
+[node name="Node3D" type="Node3D" unique_id=1273201705]
+
+[node name="CosmoTreeGen" type="Node3D" parent="." unique_id=1339342653]
+script = ExtResource("1_uoqny")
+trunk_params = SubResource("Resource_vytpw")
+branch_levels = Array[ExtResource("2_skord")]([SubResource("Resource_s1fwp")])
+foliage_params = SubResource("Resource_bkjp1")
+generate_lod = true
+flat_shading = true
+collision_type = 1
+collision_max_height = 3.0
+collision_mask = 0
+trunk_material = SubResource("StandardMaterial3D_07orm")
+metadata/_custom_type_script = "uid://thf11ljosiks"

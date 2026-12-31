@@ -18,7 +18,8 @@ signal interaction(Tag:StringName)
 var t_dir:Vector2
 
 func _physics_process(_delta: float) -> void:
-	velocity = t_dir * active_data.speed
+	if active_data:
+		velocity = t_dir.normalized() * active_data.speed
 	move_and_slide()
 func spawn()->void:
 	pass
@@ -34,27 +35,49 @@ func deal_damage()->void:
 
 # This would be used for keeping track of "sides"...an enemy just check whether the object is on thier side, if not, is hostile.
 # Additionally, this allows for non-territory oriented entities (Neutral monster's or event-related competitions)
+enum Posture {
+	DEVOUT = -1,
+	SUPPORT = 0,
+	ANGST, # 1
+	ROGUE, # 2
+	REBEL, # 3
+	ANTAGONIST, # 4
+	VILLIAN, # 5
+}
+var posture:Posture = Posture.SUPPORT
+var faction:StringName
 var summoner:StringName
+
+func is_hostile(target:Object)->bool:
+	#assert(not target.get_property_list().filter(func(p:Dictionary)->bool:return p.name == &"faction").is_empty())
+	if target.get_property_list().filter(func(p:Dictionary)->bool:return p.name == &"faction").is_empty():
+		return false;
+	return target.faction != faction or (posture as int) > 2;
+	
+
 @export_enum("ATTACKING", "DEFENDING") var side : String = "ATTACKING"
 
 @export_storage var environment_responses:Array[monster_response]
 
-func _set_config_by_tag(tag:StringName):
+func _set_config_by_tag(tag:StringName, _components:Array[StringName]= []):
 	#var monster_data:MonsterData
-	var dir = DirAccess.open(MONSTER_DIR)
+	var dir = DirAccess.open(MONSTER_DIR);
 
 	if not dir.dir_exists(tag):
-		active_data = null
-		environment_responses.clear()
-		_update()
+		active_data = null;
+		environment_responses.clear();
+		_update();
 		#%Skin.texture = null
-		return
+		return;
 
 	var monster_data :MonsterData = ResourceLoader.load(MONSTER_DIR.path_join(tag) + DATA_FILE, "MonsterData")
 	#print(MONSTER_DIR.path_join(tag) + DATA_FILE)
 	active_data = monster_data
 	environment_responses.assign(collectResponses(tag))
-	for key in active_data.component_keys:
+	
+	var to_load_components:Array[StringName] = active_data.component_keys
+	to_load_components.append_array(_components)
+	for key in to_load_components:
 		dir = DirAccess.open(COMPONENT_DIR)
 		var jordan_key:String = key.to_pascal_case()
 
@@ -97,6 +120,7 @@ static var filterDB:Dictionary[StringName,Callable] = {
 }
 
 static func _static_init() -> void:
+	
 	MONSTER_DIR = Config.MONSTER_DIR
 	BASE_SCENE = Config.MONSTER_BASE_FILE
 	ENVIRONMENT_RESPONSE_DIR = Config.MONSTER_RESPONSE_DIR
@@ -143,17 +167,17 @@ static func find_inclusive(filter_tag_list:Array[StringName]=[], custom_filter_l
 	
 	return ret
 
-static func newZombie(_summoner:StringName = &"") -> Monster2D:
+static func newZombie(_summoner:StringName = &"", _components:Array[StringName]= []) -> Monster2D:
 	#const tag:StringName = "zombie"
 	var new_monster:Monster2D = load(BASE_SCENE).instantiate()
-	new_monster._set_config_by_tag(&"zombie")
+	new_monster._set_config_by_tag(&"zombie", _components)
 	new_monster.summoner = _summoner
 	return new_monster
 
-static func newGremlin(_summoner:StringName = &"")->Monster2D:
+static func newGremlin(_summoner:StringName = &"", _components:Array[StringName]= [])->Monster2D:
 	#const tag:StringName = "gremlin"
 	var new_m:Monster2D = load(BASE_SCENE).instantiate()
-	new_m._set_config_by_tag(&"gremlin")
+	new_m._set_config_by_tag(&"gremlin", _components)
 	new_m.summoner = _summoner
 	return new_m
 

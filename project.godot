@@ -16,7 +16,8 @@ config/features=PackedStringArray("4.7", "GL Compatibility")
 boot_splash/bg_color=Color(0.8862745, 0.41960785, 0.07450981, 1)
 boot_splash/use_filter=false
 boot_splash/image="uid://cqrtntoe1gg4l"
-config/icon="res://icon.svg"
+config/icon="uid://cqrtntoe1gg4l"
+config/windows_native_icon="res://raw/sprites/logo.ico"
 boot_splash/minimum_display_time=2000
 
 [autoload]
@@ -28,6 +29,10 @@ SignalBus="*uid://npk4hfmmwkd7"
 
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/at-icons/plugin.cfg", "res://addons/cosmo_tree_gen/plugin.cfg")
 
 [file_customization]
 
